@@ -1,0 +1,138 @@
+<!DOCTYPE html><html  lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>两数相加 · 见山外</title><script type="importmap">{"imports":{"#entry":"/jianshanwai/_nuxt/B-AS1iNb.js"}}</script><script src="/jianshanwai/theme.js"></script><link rel="stylesheet" href="/jianshanwai/_nuxt/entry.C6AxGQip.css" crossorigin><link rel="preload" as="fetch" crossorigin="anonymous" href="/jianshanwai/algo/lc2/_payload.json?_b=ad360c89-0101-4fed-abd6-605a775ec7f2"><link rel="modulepreload" as="script" crossorigin href="/jianshanwai/_nuxt/B-AS1iNb.js"><link rel="modulepreload" as="script" crossorigin href="/jianshanwai/_nuxt/B0UYn_wm.js"><link rel="modulepreload" as="script" crossorigin href="/jianshanwai/_nuxt/CtzAHMj6.js"><script type="module" src="/jianshanwai/_nuxt/B-AS1iNb.js" crossorigin></script><link rel="icon" type="image/svg+xml" href="/jianshanwai/favicon.svg"><meta name="description" content="低位在前的两条链表逐位相加，最后一次进位也要参与循环。"><template data-nuxt-prefetch><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/D9Jdzr3o.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/D-S6eYK2.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/C6Bln1iU.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/DlzU7yiy.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/C6kjA47R.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/Cqs-QEhP.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/CCIY638i.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/DNJSdLcX.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/DSknHHpH.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/DM_67tOg.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/B6fHyUeS.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/BcHA85UQ.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/JqHwhCuP.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/D87ZY9gv.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/CXvOcrUc.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/5I_utXBf.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/D_teD06J.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/D_0drjaA.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/W4h6-4jT.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/wV0jYa7Y.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/-53gNLfr.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/t3uv7O3n.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/IMwsUiRy.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/fyCXaJqe.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/DklPE43F.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/MSZaCxU9.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/45LUdll3.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/DVCymf6p.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/CdkAcojE.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/B9C71x55.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/n0FgoO1m.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/Cl8mBb_y.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/5XUAp3Co.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/Dg6xZiE5.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/0iEXVUoi.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/Gg7Q7rpT.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/Bjnf6xZx.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/BVkt1vxD.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/nmU0BsJ6.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/CBe61wj5.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/Bmv8o_le.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/CXVBeJvw.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/DwR6op9w.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/Btycy86-.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/Dk-oRvwS.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/Bm6hnMGS.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/DnOJWKPY.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/Das9Q2B4.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/BqG7x5v5.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/DG526RGA.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/D5KWEhPK.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/BJCRIOEf.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/DLqBb6_Z.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/BdxrfDbL.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/0HQErxcX.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/DzRDKr9d.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/Clww0Zge.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/YEDf04tj.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/B3iM0YaY.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/CxgmFoOP.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/Mlum8QJf.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/BP_yQmN-.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/DlSQV-Zr.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/or0W7nqZ.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/FKVu2raH.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/TzyLqTF7.js"></template></head><body><div id="__nuxt"><!--[--><header><nav aria-label="主导航"><a href="/jianshanwai/" aria-label="见山外首页" class="logo"><img src="/jianshanwai/favicon.svg" width="40" height="40" alt=""><b>见山外</b></a><a href="/jianshanwai/">首页</a><!--[--><a href="/jianshanwai/notes/" class="">知识库</a><a href="/jianshanwai/algo/" class="active">算法</a><a href="/jianshanwai/blog/" class="">博客</a><a href="/jianshanwai/about/" class="">关于</a><!--]--><button id="search" aria-label="搜索"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"></circle><path d="M12 12L18 18"></path></svg><span>搜索</span><kbd>⌘ K</kbd></button><button class="theme-toggle" aria-label="切换至深色模式" title="切换至深色模式"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"></path></g><path class="moon" d="M21 13a9 9 0 1 1-10-10 7.5 7.5 0 0 0 10 10Z"></path></svg></button></nav></header><main><div class="docs"><div id="progress"></div><aside><b>算法目录</b><!--[--><details class="topic-nav"><summary>数据结构 · 4</summary><!--[--><a href="/jianshanwai/algo/stack-base/" class="">栈：从编辑器撤销到后进先出</a><a href="/jianshanwai/algo/queue/" class="">队列：让任务按顺序出队</a><a href="/jianshanwai/algo/deque/" class="">双端队列：两端都能进出</a><a href="/jianshanwai/algo/circular-queue/" class="">循环队列：复用固定容量</a><!--]--></details><details class="topic-nav"><summary>排序 · 5</summary><!--[--><a href="/jianshanwai/algo/bubble-sort/" class="">冒泡排序</a><a href="/jianshanwai/algo/selection-sort/" class="">选择排序</a><a href="/jianshanwai/algo/insertion-sort/" class="">插入排序</a><a href="/jianshanwai/algo/merge-sort/" class="">归并排序</a><a href="/jianshanwai/algo/quick-sort/" class="">快速排序</a><!--]--></details><details class="topic-nav"><summary>哈希表 · 3</summary><!--[--><a href="/jianshanwai/algo/lc217/" class="">存在重复元素</a><a href="/jianshanwai/algo/lc1/" class="">两数之和</a><a href="/jianshanwai/algo/lc49/" class="">字母异位词分组</a><!--]--></details><details class="topic-nav"><summary>双指针 · 4</summary><!--[--><a href="/jianshanwai/algo/lc283/" class="">移动零</a><a href="/jianshanwai/algo/lc167/" class="">两数之和II</a><a href="/jianshanwai/algo/lc11/" class="">盛最多水的容器</a><a href="/jianshanwai/algo/lc15/" class="">三数之和</a><!--]--></details><details class="topic-nav"><summary>滑动窗口 · 4</summary><!--[--><a href="/jianshanwai/algo/lc643/" class="">子数组最大平均数I</a><a href="/jianshanwai/algo/lc1423/" class="">可获得的最大点数</a><a href="/jianshanwai/algo/lc209/" class="">长度最小的子数组</a><a href="/jianshanwai/algo/lc3/" class="">无重复字符的最长子串</a><!--]--></details><details class="topic-nav"><summary>前缀和 · 4</summary><!--[--><a href="/jianshanwai/algo/lc303/" class="">区域和检索-数组不可变</a><a href="/jianshanwai/algo/lc724/" class="">寻找数组的中心下标</a><a href="/jianshanwai/algo/lc304/" class="">二维区域和检索-矩阵不可变</a><a href="/jianshanwai/algo/lc560/" class="">和为K的子数组</a><!--]--></details><details class="topic-nav"><summary>二分查找 · 2</summary><!--[--><a href="/jianshanwai/algo/lc704/" class="">二分查找</a><a href="/jianshanwai/algo/lc34/" class="">有序数组中的首尾位置</a><!--]--></details><details class="topic-nav"><summary>栈与单调栈 · 5</summary><!--[--><a href="/jianshanwai/algo/lc20/" class="">有效的括号</a><a href="/jianshanwai/algo/lc155/" class="">最小栈</a><a href="/jianshanwai/algo/lc394/" class="">字符串解码</a><a href="/jianshanwai/algo/lc739/" class="">每日温度，什么时候弹栈？</a><a href="/jianshanwai/algo/lc84/" class="">柱状图中最大的矩形</a><!--]--></details><details class="topic-nav" open><summary>链表 · 4</summary><!--[--><a href="/jianshanwai/algo/lc206/" class="">反转链表</a><a href="/jianshanwai/algo/lc21/" class="">合并两个有序链表</a><a aria-current="page" href="/jianshanwai/algo/lc2/" class="router-link-active router-link-exact-active current">两数相加</a><a href="/jianshanwai/algo/lc141/" class="">环形链表</a><!--]--></details><details class="topic-nav"><summary>二叉树 · 6</summary><!--[--><a href="/jianshanwai/algo/lc144/" class="">二叉树的前序遍历</a><a href="/jianshanwai/algo/lc94/" class="">二叉树的中序遍历</a><a href="/jianshanwai/algo/lc145/" class="">二叉树的后序遍历</a><a href="/jianshanwai/algo/lc104/" class="">二叉树的最大深度</a><a href="/jianshanwai/algo/lc102/" class="">二叉树的层序遍历</a><a href="/jianshanwai/algo/lc226/" class="">翻转二叉树</a><!--]--></details><details class="topic-nav"><summary>网格搜索 · 2</summary><!--[--><a href="/jianshanwai/algo/lc200/" class="">岛屿数量</a><a href="/jianshanwai/algo/lc994/" class="">腐烂的橘子</a><!--]--></details><details class="topic-nav"><summary>回溯 · 2</summary><!--[--><a href="/jianshanwai/algo/lc46/" class="">全排列</a><a href="/jianshanwai/algo/lc17/" class="">电话号码的字母组合</a><!--]--></details><details class="topic-nav"><summary>动态规划 · 3</summary><!--[--><a href="/jianshanwai/algo/lc70/" class="">爬楼梯</a><a href="/jianshanwai/algo/lc198/" class="">打家劫舍，选与不选</a><a href="/jianshanwai/algo/lc64/" class="">最小路径和的三种写法</a><!--]--></details><details class="topic-nav"><summary>贪心 · 2</summary><!--[--><a href="/jianshanwai/algo/lc122/" class="">买卖股票的最佳时机Ⅱ</a><a href="/jianshanwai/algo/lc56/" class="">合并区间</a><!--]--></details><details class="topic-nav"><summary>模拟 · 2</summary><!--[--><a href="/jianshanwai/algo/lc657/" class="">机器人能否返回原点</a><a href="/jianshanwai/algo/lc54/" class="">螺旋矩阵</a><!--]--></details><!--]--></aside><article><a href="/jianshanwai/algo/">算法</a>　<small>/　LC 2<!--[--> · 链表<!--]--><!--[-->　3 / 4<!--]--></small><h1>两数相加</h1><p class="lead">低位在前的两条链表逐位相加，最后一次进位也要参与循环。</p><details class="toc"><summary>本文目录</summary><!--[--><a href="#part-e800120bf0">从合并链表想到竖式加法</a><a href="#part-49895f3fb9">一步一步写</a><a href="#part-ae259b99a1">V1 修改前后</a><a href="#part-156e2fecf0">最终实现</a><a href="#part-3ca764ff79">复杂度与节点复用</a><!--]--></details><!--[--><section><h2 id="part-e800120bf0">从合并链表想到竖式加法 <button class="copy-link" aria-label="复制章节链接：从合并链表想到竖式加法" title="复制章节链接"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 .3l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.3l-3 3a5 5 0 0 0 7 7l2-2"></path></svg><span role="status"></span></button></h2><div class="prose"><p>LC21 每轮选一个较小的节点接到尾部。本题每轮要算出一位新数字，所以可以沿用哨兵和尾指针，但要同时读取两边同一位上的数字。</p>
+<p>先看 342 + 465。平时写竖式从个位开始，而链表的头节点恰好就是个位。顺着 next 走，自然就能对齐个位、十位、百位，无需反转，也避开了把 100 位整数转成 Number 的精度问题。</p>
+<table>
+<thead>
+<tr>
+<th>位</th>
+<th>l1</th>
+<th>l2</th>
+<th>上轮进位</th>
+<th>sum</th>
+<th>写入 sum % 10</th>
+<th>下轮进位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>个</td>
+<td>2</td>
+<td>5</td>
+<td>0</td>
+<td>7</td>
+<td>7</td>
+<td>0</td>
+</tr>
+<tr>
+<td>十</td>
+<td>4</td>
+<td>6</td>
+<td>0</td>
+<td>10</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>百</td>
+<td>3</td>
+<td>4</td>
+<td>1</td>
+<td>8</td>
+<td>8</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>十位得到 10，十位上写 0，把 1 留给百位。每轮结束时，结果链表已经保存了算完的所有低位，下一轮只需要知道 carry。</p>
+</div><!----><!----></section><section><h2 id="part-49895f3fb9">一步一步写 <button class="copy-link" aria-label="复制章节链接：一步一步写" title="复制章节链接"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 .3l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.3l-3 3a5 5 0 0 0 7 7l2-2"></path></svg><span role="status"></span></button></h2><div class="prose"><ol>
+<li>创建哨兵 head，让 tail 指向它。head 固定，tail 始终指向结果的末尾，第一位也能直接接到 tail.next。</li>
+<li>每轮先用上次的进位初始化 sum。分别用两个独立的 if 读取两条链表，取完值就沿 next 前进一步。某一边已结束时，跳过它等于补 0。如果写成 else if，两边都有节点时就只加了一边。</li>
+<li>每位最大为 9，初始进位为 0，此后每轮最多得到 9 + 9 + 1 = 19。所以用 Math.floor(sum / 10) 得到的进位只可能是 0 或 1。</li>
+<li>把 sum % 10 存入新节点，接到 tail.next，再移动 tail。最后返回 head.next，跳过哨兵。</li>
+</ol>
+<h3>为什么两个指针都走完了还可能继续？</h3>
+<p>用 99 + 1 一次检验两个边界。表中横线表示这条链表已走完。</p>
+<table>
+<thead>
+<tr>
+<th>轮次</th>
+<th>l1</th>
+<th>l2</th>
+<th>带入</th>
+<th>sum</th>
+<th>新的 carry</th>
+<th>已生成的链表</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>9</td>
+<td>1</td>
+<td>0</td>
+<td>10</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>9</td>
+<td>—</td>
+<td>1</td>
+<td>10</td>
+<td>1</td>
+<td>0 → 0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>—</td>
+<td>—</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0 → 0 → 1</td>
+</tr>
+</tbody>
+</table>
+<p>第一轮后直接接上剩余的 9，会得到 0 → 9，代表 90。第二轮后只看两个指针就退出，会得到 0 → 0，漏掉百位。用 <code>while (l1 || l2 || carry)</code> 就能自然处理第三轮。</p>
+</div><!----><!----></section><section><h2 id="part-ae259b99a1">V1 修改前后 <button class="copy-link" aria-label="复制章节链接：V1 修改前后" title="复制章节链接"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 .3l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.3l-3 3a5 5 0 0 0 7 7l2-2"></path></svg><span role="status"></span></button></h2><div class="prose"><p>初稿用 <code>(count ? count-- : 0)</code> 取出旧进位并清零，遇到 sum ≥ 10 时再执行 count++。这个写法能算对，但要跟踪两次修改，才能知道下一轮带入什么。</p>
+<p>定稿把旧进位读入 sum，再从完整的和直接算出新进位。这样即使上一轮有进位、本轮没有，也会明确写回 0。两次写法的时间复杂度相同。</p>
+</div><!----><!----></section><section><h2 id="part-156e2fecf0">最终实现 <button class="copy-link" aria-label="复制章节链接：最终实现" title="复制章节链接"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 .3l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.3l-3 3a5 5 0 0 0 7 7l2-2"></path></svg><span role="status"></span></button></h2><div class="prose"><div class="snippet"><div class="flex"><span>JavaScript</span><button type="button" aria-live="polite">复制</button></div><pre><code class="language-js"><span class="hljs-keyword">function</span> <span class="hljs-title function_">ListNode</span>(<span class="hljs-params">val = <span class="hljs-number">0</span>, next = <span class="hljs-literal">null</span></span>) {
+  <span class="hljs-variable language_">this</span>.<span class="hljs-property">val</span> = val;
+  <span class="hljs-variable language_">this</span>.<span class="hljs-property">next</span> = next;
+}
+
+<span class="hljs-comment">/**
+ * <span class="hljs-doctag">@param</span> {<span class="hljs-type">ListNode</span>} l1 第一个数的链表头节点
+ * <span class="hljs-doctag">@param</span> {<span class="hljs-type">ListNode</span>} l2 第二个数的链表头节点
+ * <span class="hljs-doctag">@return</span> {<span class="hljs-type">ListNode</span>} 表示两数之和的链表头节点
+ */</span>
+<span class="hljs-keyword">var</span> addTwoNumbers = <span class="hljs-keyword">function</span> (<span class="hljs-params">l1, l2</span>) {
+  <span class="hljs-comment">// 哨兵节点</span>
+  <span class="hljs-keyword">const</span> head = <span class="hljs-keyword">new</span> <span class="hljs-title class_">ListNode</span>();
+  <span class="hljs-keyword">let</span> tail = head;
+  <span class="hljs-keyword">let</span> carry = <span class="hljs-number">0</span>;
+
+  <span class="hljs-keyword">while</span> (l1 || l2 || carry) {
+    <span class="hljs-keyword">let</span> sum = carry;
+
+    <span class="hljs-keyword">if</span> (l1) {
+      sum += l1.<span class="hljs-property">val</span>;
+      l1 = l1.<span class="hljs-property">next</span>;
+    }
+
+    <span class="hljs-keyword">if</span> (l2) {
+      sum += l2.<span class="hljs-property">val</span>;
+      l2 = l2.<span class="hljs-property">next</span>;
+    }
+
+    carry = <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">floor</span>(sum / <span class="hljs-number">10</span>);
+    tail.<span class="hljs-property">next</span> = <span class="hljs-keyword">new</span> <span class="hljs-title class_">ListNode</span>(sum % <span class="hljs-number">10</span>);
+    tail = tail.<span class="hljs-property">next</span>;
+  }
+
+  <span class="hljs-keyword">return</span> head.<span class="hljs-property">next</span>;
+};
+</code></pre>
+</div></div><!----><!----></section><section><h2 id="part-3ca764ff79">复杂度与节点复用 <button class="copy-link" aria-label="复制章节链接：复杂度与节点复用" title="复制章节链接"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 .3l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.3l-3 3a5 5 0 0 0 7 7l2-2"></path></svg><span role="status"></span></button></h2><div class="prose"><p>两条链表长度为 m、n。较长的链表走完后最多再处理一位，时间 O(max(m, n))。辅助空间 O(1)，计入结果链表则为 O(max(m, n))。</p>
+<p>若允许修改输入，可以优先改写 l1，走完后复用 l2 剩余节点。没有进位时可以直接接上剩余链。这样会改变调用者持有的链表，后续业务可能读到被改过的值。保留 V1，复用方案只作口述讨论。</p>
+</div><!----><!----></section><!--]--><div class="lesson-links"><a href="/jianshanwai/algo/lc21/"><small>‹ 上一篇</small>合并两个有序链表</a><a href="/jianshanwai/algo/lc141/" class="forward"><small>下一篇 ›</small>环形链表</a></div><!----><!----><a href="/jianshanwai/algo/">‹ 返回算法</a></article><aside><b>本文目录</b><!--[--><a href="#part-e800120bf0" class="here">从合并链表想到竖式加法</a><a href="#part-49895f3fb9" class="">一步一步写</a><a href="#part-ae259b99a1" class="">V1 修改前后</a><a href="#part-156e2fecf0" class="">最终实现</a><a href="#part-3ca764ff79" class="">复杂度与节点复用</a><!--]--></aside></div></main><footer><div class="wrap">见山外 <a href="/jianshanwai/about/">关于作者 ›</a></div></footer><dialog aria-label="全站搜索"><div class="flex"><input value="" autofocus placeholder="搜索笔记、题号或关键词" aria-label="搜索"><button aria-label="关闭">✕</button></div><div id="hits"><small>推荐阅读</small><!--[--><a href="/jianshanwai/notes/prototype/" class="row"><div><small>JavaScript</small><h3>原型链与 instanceof</h3><p>为什么没有调用构造函数，也能通过 instanceof 判断？</p></div><span>›</span></a><a href="/jianshanwai/notes/scope/" class="row"><div><small>JavaScript</small><h3>声明、作用域与闭包</h3><p>变量沿哪一层作用域查找？对比循环里的共享绑定与逐次绑定。</p></div><span>›</span></a><a href="/jianshanwai/algo/stack-base/" class="row"><div><small>数据结构</small><h3>栈：从编辑器撤销到后进先出</h3><p>分别用对象和数组实现栈，比较栈顶、元素个数与清空操作。</p></div><span>›</span></a><a href="/jianshanwai/algo/quick-sort/" class="row"><div><small>排序</small><h3>快速排序</h3><p>从三个数组过渡到原地三路分区，理解等值区间如何缩小递归范围。</p></div><span>›</span></a><a href="/jianshanwai/algo/lc560/" class="row"><div><small>LC 560 · 前缀和</small><h3>和为K的子数组</h3><p>要找和为 k 的连续子数组，就查此前有多少个前缀等于当前前缀减 k。</p></div><span>›</span></a><a href="/jianshanwai/algo/lc64/" class="row"><div><small>LC 64 · 动态规划</small><h3>最小路径和的三种写法</h3><p>只允许向右或向下，如何计算到达右下角的最小路径和？</p></div><span>›</span></a><!--]--><!----></div></dialog><!--]--></div><div id="teleports"></div><script>window.__NUXT__={};window.__NUXT__.config={public:{},app:{baseURL:"/jianshanwai/",buildId:"ad360c89-0101-4fed-abd6-605a775ec7f2",buildAssetsDir:"/_nuxt/",cdnURL:""}}</script><script type="application/json" data-nuxt-data="nuxt-app" data-ssr="true" id="__NUXT_DATA__" data-src="/jianshanwai/algo/lc2/_payload.json?_b=ad360c89-0101-4fed-abd6-605a775ec7f2">[{"_errors":1,"serverRendered":3,"path":4,"prerenderedAt":5},["ShallowReactive",2],{"article:lc2":-1},true,"\u002Falgo\u002Flc2\u002F",1798643028111]</script></body></html>

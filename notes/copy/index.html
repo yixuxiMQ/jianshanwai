@@ -1,0 +1,167 @@
+<!DOCTYPE html><html  lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>浅拷贝后，谁改了原对象？ · 见山外</title><script type="importmap">{"imports":{"#entry":"/jianshanwai/_nuxt/B-AS1iNb.js"}}</script><script src="/jianshanwai/theme.js"></script><link rel="stylesheet" href="/jianshanwai/_nuxt/entry.C6AxGQip.css" crossorigin><link rel="preload" as="fetch" crossorigin="anonymous" href="/jianshanwai/notes/copy/_payload.json?_b=ad360c89-0101-4fed-abd6-605a775ec7f2"><link rel="modulepreload" as="script" crossorigin href="/jianshanwai/_nuxt/B-AS1iNb.js"><link rel="modulepreload" as="script" crossorigin href="/jianshanwai/_nuxt/B0UYn_wm.js"><link rel="modulepreload" as="script" crossorigin href="/jianshanwai/_nuxt/CtzAHMj6.js"><script type="module" src="/jianshanwai/_nuxt/B-AS1iNb.js" crossorigin></script><link rel="icon" type="image/svg+xml" href="/jianshanwai/favicon.svg"><meta name="description" content="先看两层引用，再决定要复制哪一层。"><template data-nuxt-prefetch><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/D9Jdzr3o.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/D-S6eYK2.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/C6Bln1iU.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/DlzU7yiy.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/C6kjA47R.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/Cqs-QEhP.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/CCIY638i.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/DNJSdLcX.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/DSknHHpH.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/DM_67tOg.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/B6fHyUeS.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/BcHA85UQ.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/JqHwhCuP.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/D87ZY9gv.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/CXvOcrUc.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/5I_utXBf.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/D_teD06J.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/D_0drjaA.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/W4h6-4jT.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/wV0jYa7Y.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/-53gNLfr.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/t3uv7O3n.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/IMwsUiRy.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/fyCXaJqe.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/DklPE43F.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/MSZaCxU9.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/45LUdll3.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/DVCymf6p.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/CdkAcojE.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/B9C71x55.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/n0FgoO1m.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/Cl8mBb_y.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/5XUAp3Co.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/Dg6xZiE5.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/0iEXVUoi.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/Gg7Q7rpT.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/Bjnf6xZx.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/BVkt1vxD.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/nmU0BsJ6.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/CBe61wj5.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/Bmv8o_le.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/CXVBeJvw.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/DwR6op9w.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/Btycy86-.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/Dk-oRvwS.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/Bm6hnMGS.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/DnOJWKPY.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/Das9Q2B4.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/BqG7x5v5.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/DG526RGA.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/D5KWEhPK.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/BJCRIOEf.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/DLqBb6_Z.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/BdxrfDbL.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/0HQErxcX.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/DzRDKr9d.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/Clww0Zge.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/YEDf04tj.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/B3iM0YaY.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/CxgmFoOP.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/Mlum8QJf.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/BP_yQmN-.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/DlSQV-Zr.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/or0W7nqZ.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/FKVu2raH.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/TzyLqTF7.js"></template></head><body><div id="__nuxt"><!--[--><header><nav aria-label="主导航"><a href="/jianshanwai/" aria-label="见山外首页" class="logo"><img src="/jianshanwai/favicon.svg" width="40" height="40" alt=""><b>见山外</b></a><a href="/jianshanwai/">首页</a><!--[--><a href="/jianshanwai/notes/" class="active">知识库</a><a href="/jianshanwai/algo/" class="">算法</a><a href="/jianshanwai/blog/" class="">博客</a><a href="/jianshanwai/about/" class="">关于</a><!--]--><button id="search" aria-label="搜索"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"></circle><path d="M12 12L18 18"></path></svg><span>搜索</span><kbd>⌘ K</kbd></button><button class="theme-toggle" aria-label="切换至深色模式" title="切换至深色模式"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"></path></g><path class="moon" d="M21 13a9 9 0 1 1-10-10 7.5 7.5 0 0 0 10 10Z"></path></svg></button></nav></header><main><div class="docs"><div id="progress"></div><aside><b>知识库目录</b><!--[--><details class="topic-nav" open><summary>JavaScript · 5</summary><!--[--><a href="/jianshanwai/notes/data-types/" class="">类型判断与包装对象</a><a href="/jianshanwai/notes/scope/" class="">声明、作用域与闭包</a><a href="/jianshanwai/notes/prototype/" class="">原型链与 instanceof</a><a href="/jianshanwai/notes/object-keys/" class="">对象属性判断与遍历</a><a aria-current="page" href="/jianshanwai/notes/copy/" class="router-link-active router-link-exact-active current">浅拷贝后，谁改了原对象？</a><!--]--></details><details class="topic-nav"><summary>手写代码 · 5</summary><!--[--><a href="/jianshanwai/notes/instance/" class="">手写 instanceof</a><a href="/jianshanwai/notes/call/" class="">手写 call</a><a href="/jianshanwai/notes/bind/" class="">手写 bind</a><a href="/jianshanwai/notes/debounce/" class="">防抖函数，如何留下最后一次输入？</a><a href="/jianshanwai/notes/throttle/" class="">手写节流函数</a><!--]--></details><details class="topic-nav"><summary>Vue 与 TypeScript · 1</summary><!--[--><a href="/jianshanwai/notes/vue-ts/" class="">用 ReturnType 推导组合函数的返回值</a><!--]--></details><!--]--></aside><article><a href="/jianshanwai/notes/">知识库</a>　<small>/　JavaScript<!----><!--[-->　5 / 5<!--]--></small><h1>浅拷贝后，谁改了原对象？</h1><p class="lead">先看两层引用，再决定要复制哪一层。</p><details class="toc"><summary>本文目录</summary><!--[--><a href="#part-20bbed0d14">从一道面试追问开始</a><a href="#part-5ea7dd3189">赋值、浅拷贝和深拷贝怎么区分</a><a href="#part-0073d28c40">回到 LC56，四种写法有什么区别</a><a href="#part-fddf4ed4d2">更复杂的数据怎么选</a><a href="#part-135da346e5">自测</a><!--]--></details><!--[--><section><h2 id="part-20bbed0d14">从一道面试追问开始 <button class="copy-link" aria-label="复制章节链接：从一道面试追问开始" title="复制章节链接"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 .3l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.3l-3 3a5 5 0 0 0 7 7l2-2"></path></svg><span role="status"></span></button></h2><div class="prose"><p>已经用 <code>toSorted</code> 保留了原数组的顺序，为什么合并区间后原数组里的数字还会变？</p>
+<div class="snippet"><div class="flex"><span>JavaScript</span><button type="button" aria-live="polite">复制</button></div><pre><code class="language-js"><span class="hljs-keyword">const</span> intervals = [[<span class="hljs-number">2</span>, <span class="hljs-number">6</span>], [<span class="hljs-number">1</span>, <span class="hljs-number">3</span>]];
+<span class="hljs-keyword">const</span> sorted = intervals.<span class="hljs-title function_">toSorted</span>(<span class="hljs-function">(<span class="hljs-params">[a], [b]</span>) =&gt;</span> a - b);
+<span class="hljs-keyword">const</span> result = [sorted[<span class="hljs-number">0</span>]];
+<span class="hljs-keyword">const</span> last = result[result.<span class="hljs-property">length</span> - <span class="hljs-number">1</span>];
+
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(sorted === intervals);       <span class="hljs-comment">// false</span>
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(sorted[<span class="hljs-number">0</span>] === intervals[<span class="hljs-number">1</span>]); <span class="hljs-comment">// true</span>
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(last === intervals[<span class="hljs-number">1</span>]);      <span class="hljs-comment">// true</span>
+
+last[<span class="hljs-number">1</span>] = <span class="hljs-number">6</span>;
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(result);    <span class="hljs-comment">// [[1, 6]]</span>
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(sorted);    <span class="hljs-comment">// [[1, 6], [2, 6]]</span>
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(intervals); <span class="hljs-comment">// [[2, 6], [1, 6]]</span>
+</code></pre>
+</div><p>按执行顺序画出来，修改前只有两份内层数组。</p>
+<div class="snippet"><div class="flex"><span>示例</span><button type="button" aria-live="polite">复制</button></div><pre><code class="language-text">intervals[0] ────────────────→ [2, 6] ←── sorted[1]
+
+intervals[1] ──┐
+sorted[0] ─────┤
+result[0] ─────┼─────────────→ [1, 3]
+last ──────────┘
+</code></pre>
+</div><ol>
+<li>排序创建了新的外层数组。原来的第二段排到最前面，所以要比较 <code>sorted[0]</code> 和 <code>intervals[1]</code>。</li>
+<li><code>result</code> 也是新数组，但放进去的是 <code>sorted[0]</code> 已经指向的那一段。</li>
+<li>取出 <code>last</code> 又多了一个名字。<code>last[1] = 6</code> 改动了它们共同指向的数组，沿任何一条箭头读取都会看到 6。</li>
+</ol>
+</div><!----><!----></section><section><h2 id="part-5ea7dd3189">赋值、浅拷贝和深拷贝怎么区分 <button class="copy-link" aria-label="复制章节链接：赋值、浅拷贝和深拷贝怎么区分" title="复制章节链接"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 .3l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.3l-3 3a5 5 0 0 0 7 7l2-2"></path></svg><span role="status"></span></button></h2><div class="prose"><p>对于下面这种由普通对象组成的数据，先看外层是否相同，再逐层检查要修改的对象。</p>
+<div class="snippet"><div class="flex"><span>JavaScript</span><button type="button" aria-live="polite">复制</button></div><pre><code class="language-js"><span class="hljs-keyword">const</span> original = { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;小明&quot;</span>, <span class="hljs-attr">info</span>: { <span class="hljs-attr">score</span>: <span class="hljs-number">80</span> } };
+<span class="hljs-keyword">const</span> alias = original;
+<span class="hljs-keyword">const</span> shallow = { ...original };
+<span class="hljs-keyword">const</span> deep = <span class="hljs-title function_">structuredClone</span>(original);
+
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(alias === original);             <span class="hljs-comment">// true</span>
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(shallow === original);           <span class="hljs-comment">// false</span>
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(shallow.<span class="hljs-property">info</span> === original.<span class="hljs-property">info</span>); <span class="hljs-comment">// true</span>
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(deep.<span class="hljs-property">info</span> === original.<span class="hljs-property">info</span>);    <span class="hljs-comment">// false</span>
+
+shallow.<span class="hljs-property">name</span> = <span class="hljs-string">&quot;小红&quot;</span>;
+shallow.<span class="hljs-property">info</span>.<span class="hljs-property">score</span> = <span class="hljs-number">90</span>;
+deep.<span class="hljs-property">info</span>.<span class="hljs-property">score</span> = <span class="hljs-number">100</span>;
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(original.<span class="hljs-property">name</span>, original.<span class="hljs-property">info</span>.<span class="hljs-property">score</span>); <span class="hljs-comment">// 小明 90</span>
+</code></pre>
+</div><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>外层</th>
+<th>内层 info</th>
+<th>对原数据的影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>赋值 <code>alias = original</code></td>
+<td>共享</td>
+<td>共享</td>
+<td>通过 alias 改属性，两层都可见</td>
+</tr>
+<tr>
+<td>浅拷贝 <code>{ ...original }</code></td>
+<td>新建</td>
+<td>共享</td>
+<td>改 name 独立，改 info.score 会传回原对象</td>
+</tr>
+<tr>
+<td>深拷贝 <code>structuredClone(original)</code></td>
+<td>新建</td>
+<td>新建</td>
+<td>这里的两层修改都独立</td>
+</tr>
+</tbody>
+</table>
+<p>常见的数组浅拷贝有 <code>[...arr]</code>、<code>arr.slice()</code> 和 <code>arr.toSorted(...)</code>。对象展开和 <code>Object.assign({}, obj)</code> 也只复制一层可枚举自有属性。若元素全是数字，一层复制就能让两边独立修改。</p>
+<h3>为什么换掉一项和修改一项表现不同</h3>
+<div class="snippet"><div class="flex"><span>JavaScript</span><button type="button" aria-live="polite">复制</button></div><pre><code class="language-js"><span class="hljs-keyword">const</span> source = [[<span class="hljs-number">1</span>, <span class="hljs-number">3</span>]];
+<span class="hljs-keyword">const</span> copy = [...source];
+<span class="hljs-keyword">let</span> item = copy[<span class="hljs-number">0</span>];
+
+item[<span class="hljs-number">1</span>] = <span class="hljs-number">6</span>;       <span class="hljs-comment">// 修改共享数组，source[0] 和 copy[0] 都变成 [1, 6]</span>
+item = [<span class="hljs-number">1</span>, <span class="hljs-number">8</span>];     <span class="hljs-comment">// 只让局部变量指向新数组</span>
+copy[<span class="hljs-number">0</span>] = [<span class="hljs-number">1</span>, <span class="hljs-number">9</span>];  <span class="hljs-comment">// 只替换 copy 的第一个位置</span>
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(source[<span class="hljs-number">0</span>], copy[<span class="hljs-number">0</span>], item); <span class="hljs-comment">// [1, 6] [1, 9] [1, 8]</span>
+</code></pre>
+</div><p>看等号左边。<code>item</code> 是局部变量，<code>copy[0]</code> 是新外层数组的一个位置，<code>item[1]</code> 则是内层数组的一个位置。<code>const</code> 只限制变量重新赋值，仍可以修改数组元素。</p>
+</div><!----><!----></section><section><h2 id="part-0073d28c40">回到 LC56，四种写法有什么区别 <button class="copy-link" aria-label="复制章节链接：回到 LC56，四种写法有什么区别" title="复制章节链接"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 .3l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.3l-3 3a5 5 0 0 0 7 7l2-2"></path></svg><span role="status"></span></button></h2><div class="prose"><p>每次都从新的 <code>[[2,6],[1,3]]</code> 开始，先排序，再把第一段放入结果，最后把它的右端扩展到 6。</p>
+<table>
+<thead>
+<tr>
+<th>方案</th>
+<th>排序</th>
+<th>放入结果</th>
+<th>合并后的原输入</th>
+<th>改了什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>sort</td>
+<td>push(interval)</td>
+<td>[[1,6],[2,6]]</td>
+<td>顺序和终点</td>
+</tr>
+<tr>
+<td>B（本次 V1）</td>
+<td>sort</td>
+<td>push([start,end])</td>
+<td>[[1,3],[2,6]]</td>
+<td>只有顺序</td>
+</tr>
+<tr>
+<td>C</td>
+<td>toSorted</td>
+<td>push(interval)</td>
+<td>[[2,6],[1,6]]</td>
+<td>只有终点</td>
+</tr>
+<tr>
+<td>D</td>
+<td>toSorted</td>
+<td>push([start,end])</td>
+<td>[[2,6],[1,3]]</td>
+<td>两者都保留</td>
+</tr>
+</tbody>
+</table>
+<p>可以直接运行这个实验。每次调用都重新创建输入，避免上一轮修改影响下一轮。</p>
+<div class="snippet"><div class="flex"><span>JavaScript</span><button type="button" aria-live="polite">复制</button></div><pre><code class="language-js"><span class="hljs-keyword">function</span> <span class="hljs-title function_">experiment</span>(<span class="hljs-params">keepOrder, copyPair</span>) {
+  <span class="hljs-keyword">const</span> intervals = [[<span class="hljs-number">2</span>, <span class="hljs-number">6</span>], [<span class="hljs-number">1</span>, <span class="hljs-number">3</span>]];
+  <span class="hljs-keyword">const</span> <span class="hljs-title function_">compare</span> = (<span class="hljs-params">[a], [b]</span>) =&gt; a - b;
+  <span class="hljs-keyword">const</span> sorted = keepOrder ? intervals.<span class="hljs-title function_">toSorted</span>(compare) : intervals.<span class="hljs-title function_">sort</span>(compare);
+  <span class="hljs-keyword">const</span> result = [];
+  <span class="hljs-keyword">const</span> interval = sorted[<span class="hljs-number">0</span>];
+  <span class="hljs-keyword">const</span> [start, end] = interval;
+  result.<span class="hljs-title function_">push</span>(copyPair ? [start, end] : interval);
+  <span class="hljs-keyword">const</span> last = result[<span class="hljs-number">0</span>];
+  last[<span class="hljs-number">1</span>] = <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">max</span>(last[<span class="hljs-number">1</span>], sorted[<span class="hljs-number">1</span>][<span class="hljs-number">1</span>]);
+  <span class="hljs-keyword">return</span> intervals;
+}
+
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title function_">experiment</span>(<span class="hljs-literal">false</span>, <span class="hljs-literal">false</span>)); <span class="hljs-comment">// A</span>
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title function_">experiment</span>(<span class="hljs-literal">false</span>, <span class="hljs-literal">true</span>));  <span class="hljs-comment">// B</span>
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title function_">experiment</span>(<span class="hljs-literal">true</span>, <span class="hljs-literal">false</span>));  <span class="hljs-comment">// C</span>
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title function_">experiment</span>(<span class="hljs-literal">true</span>, <span class="hljs-literal">true</span>));   <span class="hljs-comment">// D</span>
+</code></pre>
+</div><p><strong>要求完全保留输入时，选 D。</strong> 每次开始一个新区间才创建一对数字。解构读取了两个数字，真正创建新数组的是 <code>[start, end]</code>。如果区间还带有对象类型的备注，直接把备注放进新数组仍会共享它。</p>
+<p>另一种办法是先用 <code>intervals.map(([s, e]) =&gt; [s, e])</code> 复制全部区间，再对副本调用 <code>sort</code>。这种做法适合固定的两层数字数组。<code>map(x =&gt; x)</code> 仍会共享原区间，复制到哪一层取决于回调返回了什么。</p>
+</div><!----><!----></section><section><h2 id="part-fddf4ed4d2">更复杂的数据怎么选 <button class="copy-link" aria-label="复制章节链接：更复杂的数据怎么选" title="复制章节链接"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 .3l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.3l-3 3a5 5 0 0 0 7 7l2-2"></path></svg><span role="status"></span></button></h2><div class="prose"><ul>
+<li><strong>只修改一条路径</strong>。把沿途会被写入的对象逐层复制，其他部分可以共享。比如 <code>const next = { ...user, info: { ...user.info, score: 100 } }</code>。</li>
+<li><strong>需要独立副本</strong>。数据类型支持时可以用 <code>structuredClone</code>，它支持 Date、Map、Set 和循环引用。函数无法直接克隆，自定义类实例也不能指望保留原型方法。</li>
+<li><strong>JSON 往返</strong>。只在数据符合 JSON 语义时考虑。对象里的 undefined 和函数会被省略，日期通常变成字符串，循环引用会报错。序列化再解析还会丢失原来的共享关系。</li>
+</ul>
+<p>深拷贝之后，副本内部仍可以保留共享关系。下面两条路径在副本中仍指向同一份资料，但已经与原资料分离。</p>
+<div class="snippet"><div class="flex"><span>JavaScript</span><button type="button" aria-live="polite">复制</button></div><pre><code class="language-js"><span class="hljs-keyword">const</span> profile = { <span class="hljs-attr">score</span>: <span class="hljs-number">80</span> };
+<span class="hljs-keyword">const</span> data = { <span class="hljs-attr">a</span>: profile, <span class="hljs-attr">b</span>: profile };
+data.<span class="hljs-property">self</span> = data;
+<span class="hljs-keyword">const</span> cloned = <span class="hljs-title function_">structuredClone</span>(data);
+
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(cloned.<span class="hljs-property">a</span> === profile); <span class="hljs-comment">// false</span>
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(cloned.<span class="hljs-property">a</span> === cloned.<span class="hljs-property">b</span>); <span class="hljs-comment">// true</span>
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(cloned.<span class="hljs-property">self</span> === cloned); <span class="hljs-comment">// true</span>
+</code></pre>
+</div></div><!----><!----></section><section><h2 id="part-135da346e5">自测 <button class="copy-link" aria-label="复制章节链接：自测" title="复制章节链接"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 .3l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.3l-3 3a5 5 0 0 0 7 7l2-2"></path></svg><span role="status"></span></button></h2><div class="prose"><p>如果直接对 b.tags 赋值一个新数组，a.tags 会变吗？</p>
+</div><!----><details><summary>查看答案</summary><div><p>不会。赋值改变的是 b 的属性指向，原数组没有被修改。</p>
+</div></details></section><!--]--><div class="lesson-links"><a href="/jianshanwai/notes/object-keys/"><small>‹ 上一篇</small>对象属性判断与遍历</a><!----></div><!----><!----><a href="/jianshanwai/notes/">‹ 返回知识库</a></article><aside><b>本文目录</b><!--[--><a href="#part-20bbed0d14" class="here">从一道面试追问开始</a><a href="#part-5ea7dd3189" class="">赋值、浅拷贝和深拷贝怎么区分</a><a href="#part-0073d28c40" class="">回到 LC56，四种写法有什么区别</a><a href="#part-fddf4ed4d2" class="">更复杂的数据怎么选</a><a href="#part-135da346e5" class="">自测</a><!--]--></aside></div></main><footer><div class="wrap">见山外 <a href="/jianshanwai/about/">关于作者 ›</a></div></footer><dialog aria-label="全站搜索"><div class="flex"><input value="" autofocus placeholder="搜索笔记、题号或关键词" aria-label="搜索"><button aria-label="关闭">✕</button></div><div id="hits"><small>推荐阅读</small><!--[--><a href="/jianshanwai/notes/prototype/" class="row"><div><small>JavaScript</small><h3>原型链与 instanceof</h3><p>为什么没有调用构造函数，也能通过 instanceof 判断？</p></div><span>›</span></a><a href="/jianshanwai/notes/scope/" class="row"><div><small>JavaScript</small><h3>声明、作用域与闭包</h3><p>变量沿哪一层作用域查找？对比循环里的共享绑定与逐次绑定。</p></div><span>›</span></a><a href="/jianshanwai/algo/stack-base/" class="row"><div><small>数据结构</small><h3>栈：从编辑器撤销到后进先出</h3><p>分别用对象和数组实现栈，比较栈顶、元素个数与清空操作。</p></div><span>›</span></a><a href="/jianshanwai/algo/quick-sort/" class="row"><div><small>排序</small><h3>快速排序</h3><p>从三个数组过渡到原地三路分区，理解等值区间如何缩小递归范围。</p></div><span>›</span></a><a href="/jianshanwai/algo/lc560/" class="row"><div><small>LC 560 · 前缀和</small><h3>和为K的子数组</h3><p>要找和为 k 的连续子数组，就查此前有多少个前缀等于当前前缀减 k。</p></div><span>›</span></a><a href="/jianshanwai/algo/lc64/" class="row"><div><small>LC 64 · 动态规划</small><h3>最小路径和的三种写法</h3><p>只允许向右或向下，如何计算到达右下角的最小路径和？</p></div><span>›</span></a><!--]--><!----></div></dialog><!--]--></div><div id="teleports"></div><script>window.__NUXT__={};window.__NUXT__.config={public:{},app:{baseURL:"/jianshanwai/",buildId:"ad360c89-0101-4fed-abd6-605a775ec7f2",buildAssetsDir:"/_nuxt/",cdnURL:""}}</script><script type="application/json" data-nuxt-data="nuxt-app" data-ssr="true" id="__NUXT_DATA__" data-src="/jianshanwai/notes/copy/_payload.json?_b=ad360c89-0101-4fed-abd6-605a775ec7f2">[{"_errors":1,"serverRendered":3,"path":4,"prerenderedAt":5},["ShallowReactive",2],{"article:copy":-1},true,"\u002Fnotes\u002Fcopy\u002F",1798643028191]</script></body></html>

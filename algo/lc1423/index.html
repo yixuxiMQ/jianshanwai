@@ -1,0 +1,183 @@
+<!DOCTYPE html><html  lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>可获得的最大点数 · 见山外</title><script type="importmap">{"imports":{"#entry":"/jianshanwai/_nuxt/B-AS1iNb.js"}}</script><script src="/jianshanwai/theme.js"></script><link rel="stylesheet" href="/jianshanwai/_nuxt/entry.C6AxGQip.css" crossorigin><link rel="preload" as="fetch" crossorigin="anonymous" href="/jianshanwai/algo/lc1423/_payload.json?_b=ad360c89-0101-4fed-abd6-605a775ec7f2"><link rel="modulepreload" as="script" crossorigin href="/jianshanwai/_nuxt/B-AS1iNb.js"><link rel="modulepreload" as="script" crossorigin href="/jianshanwai/_nuxt/B0UYn_wm.js"><link rel="modulepreload" as="script" crossorigin href="/jianshanwai/_nuxt/CtzAHMj6.js"><script type="module" src="/jianshanwai/_nuxt/B-AS1iNb.js" crossorigin></script><link rel="icon" type="image/svg+xml" href="/jianshanwai/favicon.svg"><meta name="description" content="两端共拿 k 张牌，把最大得分转成中间一段的最小和。"><template data-nuxt-prefetch><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/D9Jdzr3o.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/D-S6eYK2.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/C6Bln1iU.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/DlzU7yiy.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/C6kjA47R.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/Cqs-QEhP.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/CCIY638i.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/DNJSdLcX.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/DSknHHpH.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/DM_67tOg.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/B6fHyUeS.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/BcHA85UQ.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/JqHwhCuP.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/D87ZY9gv.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/CXvOcrUc.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/5I_utXBf.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/D_teD06J.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/D_0drjaA.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/W4h6-4jT.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/wV0jYa7Y.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/-53gNLfr.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/t3uv7O3n.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/IMwsUiRy.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/fyCXaJqe.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/DklPE43F.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/MSZaCxU9.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/45LUdll3.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/DVCymf6p.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/CdkAcojE.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/B9C71x55.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/n0FgoO1m.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/Cl8mBb_y.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/5XUAp3Co.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/Dg6xZiE5.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/0iEXVUoi.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/Gg7Q7rpT.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/Bjnf6xZx.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/BVkt1vxD.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/nmU0BsJ6.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/CBe61wj5.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/Bmv8o_le.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/CXVBeJvw.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/DwR6op9w.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/Btycy86-.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/Dk-oRvwS.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/Bm6hnMGS.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/DnOJWKPY.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/Das9Q2B4.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/BqG7x5v5.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/DG526RGA.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/D5KWEhPK.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/BJCRIOEf.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/DLqBb6_Z.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/BdxrfDbL.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/0HQErxcX.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/DzRDKr9d.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/Clww0Zge.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/YEDf04tj.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/B3iM0YaY.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/CxgmFoOP.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/Mlum8QJf.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/BP_yQmN-.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/DlSQV-Zr.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/or0W7nqZ.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/FKVu2raH.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/TzyLqTF7.js"></template></head><body><div id="__nuxt"><!--[--><header><nav aria-label="主导航"><a href="/jianshanwai/" aria-label="见山外首页" class="logo"><img src="/jianshanwai/favicon.svg" width="40" height="40" alt=""><b>见山外</b></a><a href="/jianshanwai/">首页</a><!--[--><a href="/jianshanwai/notes/" class="">知识库</a><a href="/jianshanwai/algo/" class="active">算法</a><a href="/jianshanwai/blog/" class="">博客</a><a href="/jianshanwai/about/" class="">关于</a><!--]--><button id="search" aria-label="搜索"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"></circle><path d="M12 12L18 18"></path></svg><span>搜索</span><kbd>⌘ K</kbd></button><button class="theme-toggle" aria-label="切换至深色模式" title="切换至深色模式"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"></path></g><path class="moon" d="M21 13a9 9 0 1 1-10-10 7.5 7.5 0 0 0 10 10Z"></path></svg></button></nav></header><main><div class="docs"><div id="progress"></div><aside><b>算法目录</b><!--[--><details class="topic-nav"><summary>数据结构 · 4</summary><!--[--><a href="/jianshanwai/algo/stack-base/" class="">栈：从编辑器撤销到后进先出</a><a href="/jianshanwai/algo/queue/" class="">队列：让任务按顺序出队</a><a href="/jianshanwai/algo/deque/" class="">双端队列：两端都能进出</a><a href="/jianshanwai/algo/circular-queue/" class="">循环队列：复用固定容量</a><!--]--></details><details class="topic-nav"><summary>排序 · 5</summary><!--[--><a href="/jianshanwai/algo/bubble-sort/" class="">冒泡排序</a><a href="/jianshanwai/algo/selection-sort/" class="">选择排序</a><a href="/jianshanwai/algo/insertion-sort/" class="">插入排序</a><a href="/jianshanwai/algo/merge-sort/" class="">归并排序</a><a href="/jianshanwai/algo/quick-sort/" class="">快速排序</a><!--]--></details><details class="topic-nav"><summary>哈希表 · 3</summary><!--[--><a href="/jianshanwai/algo/lc217/" class="">存在重复元素</a><a href="/jianshanwai/algo/lc1/" class="">两数之和</a><a href="/jianshanwai/algo/lc49/" class="">字母异位词分组</a><!--]--></details><details class="topic-nav"><summary>双指针 · 4</summary><!--[--><a href="/jianshanwai/algo/lc283/" class="">移动零</a><a href="/jianshanwai/algo/lc167/" class="">两数之和II</a><a href="/jianshanwai/algo/lc11/" class="">盛最多水的容器</a><a href="/jianshanwai/algo/lc15/" class="">三数之和</a><!--]--></details><details class="topic-nav" open><summary>滑动窗口 · 4</summary><!--[--><a href="/jianshanwai/algo/lc643/" class="">子数组最大平均数I</a><a aria-current="page" href="/jianshanwai/algo/lc1423/" class="router-link-active router-link-exact-active current">可获得的最大点数</a><a href="/jianshanwai/algo/lc209/" class="">长度最小的子数组</a><a href="/jianshanwai/algo/lc3/" class="">无重复字符的最长子串</a><!--]--></details><details class="topic-nav"><summary>前缀和 · 4</summary><!--[--><a href="/jianshanwai/algo/lc303/" class="">区域和检索-数组不可变</a><a href="/jianshanwai/algo/lc724/" class="">寻找数组的中心下标</a><a href="/jianshanwai/algo/lc304/" class="">二维区域和检索-矩阵不可变</a><a href="/jianshanwai/algo/lc560/" class="">和为K的子数组</a><!--]--></details><details class="topic-nav"><summary>二分查找 · 2</summary><!--[--><a href="/jianshanwai/algo/lc704/" class="">二分查找</a><a href="/jianshanwai/algo/lc34/" class="">有序数组中的首尾位置</a><!--]--></details><details class="topic-nav"><summary>栈与单调栈 · 5</summary><!--[--><a href="/jianshanwai/algo/lc20/" class="">有效的括号</a><a href="/jianshanwai/algo/lc155/" class="">最小栈</a><a href="/jianshanwai/algo/lc394/" class="">字符串解码</a><a href="/jianshanwai/algo/lc739/" class="">每日温度，什么时候弹栈？</a><a href="/jianshanwai/algo/lc84/" class="">柱状图中最大的矩形</a><!--]--></details><details class="topic-nav"><summary>链表 · 4</summary><!--[--><a href="/jianshanwai/algo/lc206/" class="">反转链表</a><a href="/jianshanwai/algo/lc21/" class="">合并两个有序链表</a><a href="/jianshanwai/algo/lc2/" class="">两数相加</a><a href="/jianshanwai/algo/lc141/" class="">环形链表</a><!--]--></details><details class="topic-nav"><summary>二叉树 · 6</summary><!--[--><a href="/jianshanwai/algo/lc144/" class="">二叉树的前序遍历</a><a href="/jianshanwai/algo/lc94/" class="">二叉树的中序遍历</a><a href="/jianshanwai/algo/lc145/" class="">二叉树的后序遍历</a><a href="/jianshanwai/algo/lc104/" class="">二叉树的最大深度</a><a href="/jianshanwai/algo/lc102/" class="">二叉树的层序遍历</a><a href="/jianshanwai/algo/lc226/" class="">翻转二叉树</a><!--]--></details><details class="topic-nav"><summary>网格搜索 · 2</summary><!--[--><a href="/jianshanwai/algo/lc200/" class="">岛屿数量</a><a href="/jianshanwai/algo/lc994/" class="">腐烂的橘子</a><!--]--></details><details class="topic-nav"><summary>回溯 · 2</summary><!--[--><a href="/jianshanwai/algo/lc46/" class="">全排列</a><a href="/jianshanwai/algo/lc17/" class="">电话号码的字母组合</a><!--]--></details><details class="topic-nav"><summary>动态规划 · 3</summary><!--[--><a href="/jianshanwai/algo/lc70/" class="">爬楼梯</a><a href="/jianshanwai/algo/lc198/" class="">打家劫舍，选与不选</a><a href="/jianshanwai/algo/lc64/" class="">最小路径和的三种写法</a><!--]--></details><details class="topic-nav"><summary>贪心 · 2</summary><!--[--><a href="/jianshanwai/algo/lc122/" class="">买卖股票的最佳时机Ⅱ</a><a href="/jianshanwai/algo/lc56/" class="">合并区间</a><!--]--></details><details class="topic-nav"><summary>模拟 · 2</summary><!--[--><a href="/jianshanwai/algo/lc657/" class="">机器人能否返回原点</a><a href="/jianshanwai/algo/lc54/" class="">螺旋矩阵</a><!--]--></details><!--]--></aside><article><a href="/jianshanwai/algo/">算法</a>　<small>/　LC 1423<!--[--> · 滑动窗口<!--]--><!--[-->　2 / 4<!--]--></small><h1>可获得的最大点数</h1><p class="lead">两端共拿 k 张牌，把最大得分转成中间一段的最小和。</p><details class="toc"><summary>本文目录</summary><!--[--><a href="#part-cec5fe4c98">从剩下的牌想到拿走的牌</a><!--]--></details><!--[--><section><h2 id="part-cec5fe4c98">从剩下的牌想到拿走的牌 <button class="copy-link" aria-label="复制章节链接：从剩下的牌想到拿走的牌" title="复制章节链接"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 .3l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.3l-3 3a5 5 0 0 0 7 7l2-2"></path></svg><span role="status"></span></button></h2><div class="prose"><p>先用一组牌看清两种解法。对 <code>[1,2,3,4,5,6,1]</code> 取 3 张，如果先左后右再左，和先取左边两张再取右边一张，最后拿到的都是左端的 1、2 和右端的 1。<strong>只要确定左右各取几张，得分就确定了。</strong></p>
+<h3>V1 固定剩余区间的长度</h3>
+<p>每次只从两端拿，剩下的牌始终连在一起。设左边取了 x 张，那么右边取了 k - x 张，剩余区间从下标 x 开始，长度为 n - k。让 x 从 0 走到 k，恰好能枚举所有这样的区间。</p>
+<p>示例中总和是 22，留下 4 张。按剩余区间从左到右移动，得到下表。</p>
+<table>
+<thead>
+<tr>
+<th>左取 / 右取</th>
+<th>剩下的牌</th>
+<th style="text-align:right">窗口和</th>
+<th style="text-align:right">取牌得分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 / 3</td>
+<td>1、2、3、4</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">12</td>
+</tr>
+<tr>
+<td>1 / 2</td>
+<td>2、3、4、5</td>
+<td style="text-align:right">14</td>
+<td style="text-align:right">8</td>
+</tr>
+<tr>
+<td>2 / 1</td>
+<td>3、4、5、6</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td>3 / 0</td>
+<td>4、5、6、1</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">6</td>
+</tr>
+</tbody>
+</table>
+<p>总和固定，最小窗口和为 10，所以最多拿到 22 - 10 = 12 分。</p>
+<ol>
+<li>求总和。若 k 等于 n，直接返回总和，避免把空窗口当成非空窗口处理。</li>
+<li>每轮加入右端。窗口不足 n - k 张时，继续向右扩展。</li>
+<li>凑齐后先记录最小和，再移出左端一张。下一轮只会补进一张，所以每轮最多移出一次。第一轮记下 10，减去 1，下一轮加上 5 就得到 14。</li>
+<li>返回总和减最小和。走到这一步一定有至少一个完整窗口，最终版已去掉对 Infinity 的重复判断。</li>
+</ol>
+<div class="snippet"><div class="flex"><span>JavaScript</span><button type="button" aria-live="polite">复制</button></div><pre><code class="language-js"><span class="hljs-comment">/**
+ * <span class="hljs-doctag">@param</span> {<span class="hljs-type">number[]</span>} cardPoints 按排列顺序给出的每张卡牌的点数
+ * <span class="hljs-doctag">@param</span> {<span class="hljs-type">number</span>} k 必须拿取的卡牌数量
+ * <span class="hljs-doctag">@return</span> {<span class="hljs-type">number</span>} 可以获得的最大点数
+ */</span>
+<span class="hljs-keyword">var</span> maxScore = <span class="hljs-keyword">function</span> (<span class="hljs-params">cardPoints, k</span>) {
+  <span class="hljs-keyword">const</span> len = cardPoints.<span class="hljs-property">length</span>;
+  <span class="hljs-keyword">let</span> min = <span class="hljs-title class_">Infinity</span>,
+    totalSum = <span class="hljs-number">0</span>,
+    sum = <span class="hljs-number">0</span>,
+    left = <span class="hljs-number">0</span>;
+
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; len; i++) {
+    totalSum += cardPoints[i];
+  }
+
+  <span class="hljs-keyword">if</span> (len === k) {
+    <span class="hljs-keyword">return</span> totalSum;
+  }
+
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> right = <span class="hljs-number">0</span>; right &lt; len; right++) {
+    sum += cardPoints[right];
+    <span class="hljs-keyword">if</span> (right - left + <span class="hljs-number">1</span> &lt; len - k) {
+      <span class="hljs-keyword">continue</span>;
+    }
+
+    min = <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">min</span>(min, sum);
+    sum -= cardPoints[left];
+    left++;
+  }
+
+  <span class="hljs-keyword">return</span> totalSum - min;
+};
+</code></pre>
+</div><h3>V2 为什么可以只看两端</h3>
+<p>V1 能通过题目，但十万张牌只取三张时，求总和仍然要读十万张。此时只有最左三张和最右三张可能入选。直接从全取左边开始，每轮用一张右边的牌替换左边的一张，就能复用上轮得分。</p>
+<p><strong>先想清楚 i 表示什么。</strong> 进入第 i 轮时，右边已经取了 i 张，左边取了 k - i 张。左边选中的下标从 0 到 k - i - 1，所以移出 <code>k - 1 - i</code>。右边已经取了从 n - i 到 n - 1 的牌，紧挨着它们的下一张在 <code>n - 1 - i</code>。换完后右边才是 i + 1 张。</p>
+<table>
+<thead>
+<tr>
+<th>i</th>
+<th>换完后左取 / 右取</th>
+<th>移出下标及点数</th>
+<th>加入下标及点数</th>
+<th>当前和</th>
+<th style="text-align:right">最大和</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>初始化</td>
+<td>3 / 0</td>
+<td>—</td>
+<td>—</td>
+<td>1 + 2 + 3 = 6</td>
+<td style="text-align:right">6</td>
+</tr>
+<tr>
+<td>0</td>
+<td>2 / 1</td>
+<td>2 → 3</td>
+<td>6 → 1</td>
+<td>6 - 3 + 1 = 4</td>
+<td style="text-align:right">6</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1 / 2</td>
+<td>1 → 2</td>
+<td>5 → 6</td>
+<td>4 - 2 + 6 = 8</td>
+<td style="text-align:right">8</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0 / 3</td>
+<td>0 → 1</td>
+<td>4 → 5</td>
+<td>8 - 1 + 5 = 12</td>
+<td style="text-align:right">12</td>
+</tr>
+</tbody>
+</table>
+<p>对照 V1 的表，四种得分恰好倒序出现。初始化覆盖全左，循环 k 次覆盖右侧取 1 到 k 张。用第一种合法得分初始化 max，也适用于允许负分的扩展题。若 k 等于 n，每次移出和加入的下标相同，无需特判。</p>
+<h3>面试推荐代码</h3>
+<div class="snippet"><div class="flex"><span>JavaScript</span><button type="button" aria-live="polite">复制</button></div><pre><code class="language-js"><span class="hljs-comment">/**
+ * <span class="hljs-doctag">@param</span> {<span class="hljs-type">number[]</span>} cardPoints 按排列顺序给出的每张卡牌的点数
+ * <span class="hljs-doctag">@param</span> {<span class="hljs-type">number</span>} k 必须拿取的卡牌数量
+ * <span class="hljs-doctag">@return</span> {<span class="hljs-type">number</span>} 可以获得的最大点数
+ */</span>
+<span class="hljs-keyword">var</span> maxScore = <span class="hljs-keyword">function</span> (<span class="hljs-params">cardPoints, k</span>) {
+  <span class="hljs-keyword">let</span> sum = <span class="hljs-number">0</span>;
+
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; k; i++) {
+    sum += cardPoints[i];
+  }
+  <span class="hljs-keyword">let</span> max = sum;
+
+  <span class="hljs-comment">// 从右侧取的数量</span>
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; k; i++) {
+    <span class="hljs-keyword">const</span> deleteIndex = k - <span class="hljs-number">1</span> - i;
+    <span class="hljs-keyword">const</span> addIndex = cardPoints.<span class="hljs-property">length</span> - <span class="hljs-number">1</span> - i;
+    sum = sum - cardPoints[deleteIndex] + cardPoints[addIndex];
+    max = <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">max</span>(max, sum);
+  }
+
+  <span class="hljs-keyword">return</span> max;
+};
+</code></pre>
+</div><h3>复杂度与验证</h3>
+<table>
+<thead>
+<tr>
+<th>版本</th>
+<th>时间</th>
+<th>额外空间</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V1</td>
+<td>O(n)</td>
+<td>O(1)</td>
+<td>求总和、滑动固定窗口各扫描一次</td>
+</tr>
+<tr>
+<td>V2</td>
+<td>O(k)</td>
+<td>O(1)</td>
+<td>初始化累加 k 次，随后换牌 k 次</td>
+</tr>
+</tbody>
+</table>
+<p>当 k 远小于 n 时，V2 访问的牌更少。若 k 等于 n，两版都为线性时间，V1 求和后即可返回。</p>
+</div><!----><!----></section><!--]--><div class="lesson-links"><a href="/jianshanwai/algo/lc643/"><small>‹ 上一篇</small>子数组最大平均数I</a><a href="/jianshanwai/algo/lc209/" class="forward"><small>下一篇 ›</small>长度最小的子数组</a></div><!----><!----><a href="/jianshanwai/algo/">‹ 返回算法</a></article><aside><b>本文目录</b><!--[--><a href="#part-cec5fe4c98" class="here">从剩下的牌想到拿走的牌</a><!--]--></aside></div></main><footer><div class="wrap">见山外 <a href="/jianshanwai/about/">关于作者 ›</a></div></footer><dialog aria-label="全站搜索"><div class="flex"><input value="" autofocus placeholder="搜索笔记、题号或关键词" aria-label="搜索"><button aria-label="关闭">✕</button></div><div id="hits"><small>推荐阅读</small><!--[--><a href="/jianshanwai/notes/prototype/" class="row"><div><small>JavaScript</small><h3>原型链与 instanceof</h3><p>为什么没有调用构造函数，也能通过 instanceof 判断？</p></div><span>›</span></a><a href="/jianshanwai/notes/scope/" class="row"><div><small>JavaScript</small><h3>声明、作用域与闭包</h3><p>变量沿哪一层作用域查找？对比循环里的共享绑定与逐次绑定。</p></div><span>›</span></a><a href="/jianshanwai/algo/stack-base/" class="row"><div><small>数据结构</small><h3>栈：从编辑器撤销到后进先出</h3><p>分别用对象和数组实现栈，比较栈顶、元素个数与清空操作。</p></div><span>›</span></a><a href="/jianshanwai/algo/quick-sort/" class="row"><div><small>排序</small><h3>快速排序</h3><p>从三个数组过渡到原地三路分区，理解等值区间如何缩小递归范围。</p></div><span>›</span></a><a href="/jianshanwai/algo/lc560/" class="row"><div><small>LC 560 · 前缀和</small><h3>和为K的子数组</h3><p>要找和为 k 的连续子数组，就查此前有多少个前缀等于当前前缀减 k。</p></div><span>›</span></a><a href="/jianshanwai/algo/lc64/" class="row"><div><small>LC 64 · 动态规划</small><h3>最小路径和的三种写法</h3><p>只允许向右或向下，如何计算到达右下角的最小路径和？</p></div><span>›</span></a><!--]--><!----></div></dialog><!--]--></div><div id="teleports"></div><script>window.__NUXT__={};window.__NUXT__.config={public:{},app:{baseURL:"/jianshanwai/",buildId:"ad360c89-0101-4fed-abd6-605a775ec7f2",buildAssetsDir:"/_nuxt/",cdnURL:""}}</script><script type="application/json" data-nuxt-data="nuxt-app" data-ssr="true" id="__NUXT_DATA__" data-src="/jianshanwai/algo/lc1423/_payload.json?_b=ad360c89-0101-4fed-abd6-605a775ec7f2">[{"_errors":1,"serverRendered":3,"path":4,"prerenderedAt":5},["ShallowReactive",2],{"article:lc1423":-1},true,"\u002Falgo\u002Flc1423\u002F",1798643028041]</script></body></html>

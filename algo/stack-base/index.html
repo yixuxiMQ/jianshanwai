@@ -1,0 +1,365 @@
+<!DOCTYPE html><html  lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>栈：从编辑器撤销到后进先出 · 见山外</title><script type="importmap">{"imports":{"#entry":"/jianshanwai/_nuxt/B-AS1iNb.js"}}</script><script src="/jianshanwai/theme.js"></script><link rel="stylesheet" href="/jianshanwai/_nuxt/entry.C6AxGQip.css" crossorigin><link rel="preload" as="fetch" crossorigin="anonymous" href="/jianshanwai/algo/stack-base/_payload.json?_b=ad360c89-0101-4fed-abd6-605a775ec7f2"><link rel="modulepreload" as="script" crossorigin href="/jianshanwai/_nuxt/B-AS1iNb.js"><link rel="modulepreload" as="script" crossorigin href="/jianshanwai/_nuxt/B0UYn_wm.js"><link rel="modulepreload" as="script" crossorigin href="/jianshanwai/_nuxt/CtzAHMj6.js"><script type="module" src="/jianshanwai/_nuxt/B-AS1iNb.js" crossorigin></script><link rel="icon" type="image/svg+xml" href="/jianshanwai/favicon.svg"><meta name="description" content="分别用对象和数组实现栈，比较栈顶、元素个数与清空操作。"><template data-nuxt-prefetch><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/D9Jdzr3o.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/D-S6eYK2.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/C6Bln1iU.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/DlzU7yiy.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/C6kjA47R.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/Cqs-QEhP.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/CCIY638i.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/DNJSdLcX.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/DSknHHpH.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/DM_67tOg.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/B6fHyUeS.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/BcHA85UQ.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/JqHwhCuP.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/D87ZY9gv.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/CXvOcrUc.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/5I_utXBf.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/D_teD06J.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/D_0drjaA.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/W4h6-4jT.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/wV0jYa7Y.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/-53gNLfr.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/t3uv7O3n.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/IMwsUiRy.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/fyCXaJqe.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/DklPE43F.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/MSZaCxU9.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/45LUdll3.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/DVCymf6p.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/CdkAcojE.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/B9C71x55.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/n0FgoO1m.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/Cl8mBb_y.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/5XUAp3Co.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/Dg6xZiE5.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/0iEXVUoi.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/Gg7Q7rpT.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/Bjnf6xZx.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/BVkt1vxD.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/nmU0BsJ6.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/CBe61wj5.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/Bmv8o_le.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/CXVBeJvw.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/DwR6op9w.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/Btycy86-.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/Dk-oRvwS.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/Bm6hnMGS.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/DnOJWKPY.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/Das9Q2B4.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/BqG7x5v5.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/DG526RGA.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/D5KWEhPK.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/BJCRIOEf.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/DLqBb6_Z.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/BdxrfDbL.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/0HQErxcX.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/DzRDKr9d.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/Clww0Zge.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/YEDf04tj.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/B3iM0YaY.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/CxgmFoOP.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/Mlum8QJf.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/BP_yQmN-.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/DlSQV-Zr.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/or0W7nqZ.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/FKVu2raH.js"><link rel="prefetch" as="script" crossorigin href="/jianshanwai/_nuxt/TzyLqTF7.js"></template></head><body><div id="__nuxt"><!--[--><header><nav aria-label="主导航"><a href="/jianshanwai/" aria-label="见山外首页" class="logo"><img src="/jianshanwai/favicon.svg" width="40" height="40" alt=""><b>见山外</b></a><a href="/jianshanwai/">首页</a><!--[--><a href="/jianshanwai/notes/" class="">知识库</a><a href="/jianshanwai/algo/" class="active">算法</a><a href="/jianshanwai/blog/" class="">博客</a><a href="/jianshanwai/about/" class="">关于</a><!--]--><button id="search" aria-label="搜索"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"></circle><path d="M12 12L18 18"></path></svg><span>搜索</span><kbd>⌘ K</kbd></button><button class="theme-toggle" aria-label="切换至深色模式" title="切换至深色模式"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"></path></g><path class="moon" d="M21 13a9 9 0 1 1-10-10 7.5 7.5 0 0 0 10 10Z"></path></svg></button></nav></header><main><div class="docs"><div id="progress"></div><aside><b>算法目录</b><!--[--><details class="topic-nav" open><summary>数据结构 · 4</summary><!--[--><a aria-current="page" href="/jianshanwai/algo/stack-base/" class="router-link-active router-link-exact-active current">栈：从编辑器撤销到后进先出</a><a href="/jianshanwai/algo/queue/" class="">队列：让任务按顺序出队</a><a href="/jianshanwai/algo/deque/" class="">双端队列：两端都能进出</a><a href="/jianshanwai/algo/circular-queue/" class="">循环队列：复用固定容量</a><!--]--></details><details class="topic-nav"><summary>排序 · 5</summary><!--[--><a href="/jianshanwai/algo/bubble-sort/" class="">冒泡排序</a><a href="/jianshanwai/algo/selection-sort/" class="">选择排序</a><a href="/jianshanwai/algo/insertion-sort/" class="">插入排序</a><a href="/jianshanwai/algo/merge-sort/" class="">归并排序</a><a href="/jianshanwai/algo/quick-sort/" class="">快速排序</a><!--]--></details><details class="topic-nav"><summary>哈希表 · 3</summary><!--[--><a href="/jianshanwai/algo/lc217/" class="">存在重复元素</a><a href="/jianshanwai/algo/lc1/" class="">两数之和</a><a href="/jianshanwai/algo/lc49/" class="">字母异位词分组</a><!--]--></details><details class="topic-nav"><summary>双指针 · 4</summary><!--[--><a href="/jianshanwai/algo/lc283/" class="">移动零</a><a href="/jianshanwai/algo/lc167/" class="">两数之和II</a><a href="/jianshanwai/algo/lc11/" class="">盛最多水的容器</a><a href="/jianshanwai/algo/lc15/" class="">三数之和</a><!--]--></details><details class="topic-nav"><summary>滑动窗口 · 4</summary><!--[--><a href="/jianshanwai/algo/lc643/" class="">子数组最大平均数I</a><a href="/jianshanwai/algo/lc1423/" class="">可获得的最大点数</a><a href="/jianshanwai/algo/lc209/" class="">长度最小的子数组</a><a href="/jianshanwai/algo/lc3/" class="">无重复字符的最长子串</a><!--]--></details><details class="topic-nav"><summary>前缀和 · 4</summary><!--[--><a href="/jianshanwai/algo/lc303/" class="">区域和检索-数组不可变</a><a href="/jianshanwai/algo/lc724/" class="">寻找数组的中心下标</a><a href="/jianshanwai/algo/lc304/" class="">二维区域和检索-矩阵不可变</a><a href="/jianshanwai/algo/lc560/" class="">和为K的子数组</a><!--]--></details><details class="topic-nav"><summary>二分查找 · 2</summary><!--[--><a href="/jianshanwai/algo/lc704/" class="">二分查找</a><a href="/jianshanwai/algo/lc34/" class="">有序数组中的首尾位置</a><!--]--></details><details class="topic-nav"><summary>栈与单调栈 · 5</summary><!--[--><a href="/jianshanwai/algo/lc20/" class="">有效的括号</a><a href="/jianshanwai/algo/lc155/" class="">最小栈</a><a href="/jianshanwai/algo/lc394/" class="">字符串解码</a><a href="/jianshanwai/algo/lc739/" class="">每日温度，什么时候弹栈？</a><a href="/jianshanwai/algo/lc84/" class="">柱状图中最大的矩形</a><!--]--></details><details class="topic-nav"><summary>链表 · 4</summary><!--[--><a href="/jianshanwai/algo/lc206/" class="">反转链表</a><a href="/jianshanwai/algo/lc21/" class="">合并两个有序链表</a><a href="/jianshanwai/algo/lc2/" class="">两数相加</a><a href="/jianshanwai/algo/lc141/" class="">环形链表</a><!--]--></details><details class="topic-nav"><summary>二叉树 · 6</summary><!--[--><a href="/jianshanwai/algo/lc144/" class="">二叉树的前序遍历</a><a href="/jianshanwai/algo/lc94/" class="">二叉树的中序遍历</a><a href="/jianshanwai/algo/lc145/" class="">二叉树的后序遍历</a><a href="/jianshanwai/algo/lc104/" class="">二叉树的最大深度</a><a href="/jianshanwai/algo/lc102/" class="">二叉树的层序遍历</a><a href="/jianshanwai/algo/lc226/" class="">翻转二叉树</a><!--]--></details><details class="topic-nav"><summary>网格搜索 · 2</summary><!--[--><a href="/jianshanwai/algo/lc200/" class="">岛屿数量</a><a href="/jianshanwai/algo/lc994/" class="">腐烂的橘子</a><!--]--></details><details class="topic-nav"><summary>回溯 · 2</summary><!--[--><a href="/jianshanwai/algo/lc46/" class="">全排列</a><a href="/jianshanwai/algo/lc17/" class="">电话号码的字母组合</a><!--]--></details><details class="topic-nav"><summary>动态规划 · 3</summary><!--[--><a href="/jianshanwai/algo/lc70/" class="">爬楼梯</a><a href="/jianshanwai/algo/lc198/" class="">打家劫舍，选与不选</a><a href="/jianshanwai/algo/lc64/" class="">最小路径和的三种写法</a><!--]--></details><details class="topic-nav"><summary>贪心 · 2</summary><!--[--><a href="/jianshanwai/algo/lc122/" class="">买卖股票的最佳时机Ⅱ</a><a href="/jianshanwai/algo/lc56/" class="">合并区间</a><!--]--></details><details class="topic-nav"><summary>模拟 · 2</summary><!--[--><a href="/jianshanwai/algo/lc657/" class="">机器人能否返回原点</a><a href="/jianshanwai/algo/lc54/" class="">螺旋矩阵</a><!--]--></details><!--]--></aside><article><a href="/jianshanwai/algo/">算法</a>　<small>/　数据结构<!----><!--[-->　1 / 4<!--]--></small><h1>栈：从编辑器撤销到后进先出</h1><p class="lead">分别用对象和数组实现栈，比较栈顶、元素个数与清空操作。</p><details class="toc"><summary>本文目录</summary><!--[--><a href="#part-dfbe21ad06">先用撤销操作理解栈</a><a href="#part-28e3cbf72a">第一版：用对象一步步实现</a><a href="#part-5516f40528">第二版：数组替我们维护了什么？</a><a href="#part-c37beacab7">实际踩过的坑与补充边界</a><a href="#part-bdcaaf4cbf">复杂度与选择</a><!--]--></details><!--[--><section><h2 id="part-dfbe21ad06">先用撤销操作理解栈 <button class="copy-link" aria-label="复制章节链接：先用撤销操作理解栈" title="复制章节链接"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 .3l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.3l-3 3a5 5 0 0 0 7 7l2-2"></path></svg><span role="status"></span></button></h2><div class="prose"><p>假设你在编辑器里依次输入 A、B、C，每次输入都记录一条操作。第一次撤销应该撤掉 C，第二次才轮到 B。这个顺序叫后进先出（LIFO）。</p>
+<div class="snippet"><div class="flex"><span>示例</span><button type="button" aria-live="polite">复制</button></div><pre><code class="language-text">初始状态       push(&quot;C&quot;)       peek() 返回 C     pop() 返回 C
+                  C                 C
+    B             B                 B                 B
+    A             A                 A                 A
+每列的最下方是栈底，最上方的元素是栈顶。
+</code></pre>
+</div><p><code>peek()</code> 只看栈顶，<code>pop()</code> 取出栈顶并删除。用一张表跟踪状态，约定左边是栈底、右边是栈顶。</p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>返回值</th>
+<th>操作后的栈</th>
+<th style="text-align:right">size()</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>new Stack()</code></td>
+<td>栈实例</td>
+<td><code>[]</code></td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td><code>push(&quot;A&quot;)</code></td>
+<td><code>undefined</code></td>
+<td><code>[A]</code></td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td><code>push(&quot;B&quot;)</code></td>
+<td><code>undefined</code></td>
+<td><code>[A, B]</code></td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td><code>push(&quot;C&quot;)</code></td>
+<td><code>undefined</code></td>
+<td><code>[A, B, C]</code></td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td><code>peek()</code></td>
+<td><code>&quot;C&quot;</code></td>
+<td><code>[A, B, C]</code></td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td><code>pop()</code></td>
+<td><code>&quot;C&quot;</code></td>
+<td><code>[A, B]</code></td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td><code>toString()</code></td>
+<td><code>&quot;A,B&quot;</code></td>
+<td><code>[A, B]</code></td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td><code>clear()</code></td>
+<td><code>undefined</code></td>
+<td><code>[]</code></td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td><code>isEmpty()</code></td>
+<td><code>true</code></td>
+<td><code>[]</code></td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td><code>pop()</code> 或 <code>peek()</code></td>
+<td><code>undefined</code></td>
+<td><code>[]</code></td>
+<td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table>
+<p>这里的 <code>push</code> 沿用我们自己写的接口，调用后没有显式返回值。原生数组的 <code>push</code> 则会返回新长度。</p>
+</div><!----><!----></section><section><h2 id="part-28e3cbf72a">第一版：用对象一步步实现 <button class="copy-link" aria-label="复制章节链接：第一版：用对象一步步实现" title="复制章节链接"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 .3l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.3l-3 3a5 5 0 0 0 7 7l2-2"></path></svg><span role="status"></span></button></h2><div class="prose"><h3>2.1 为什么要有 count？</h3>
+<p>用普通对象保存数据，每个元素占用一个连续的下标。执行三次入栈后，内部状态如下。</p>
+<div class="snippet"><div class="flex"><span>示例</span><button type="button" aria-live="polite">复制</button></div><pre><code class="language-text">下标       0    1    2    3
+元素       A    B    C    ·
+                    ↑    ↑
+                   栈顶  下一次写入的位置
+</code></pre>
+</div><p>对象没有自动维护数组长度的机制。约定 <code>#count</code> 始终等于栈内元素个数，已有元素占用 <code>0</code> 到 <code>#count - 1</code>。由此可以直接推出三条规则。</p>
+<ul>
+<li>入栈时先写入 <code>#items[#count]</code>，再让数量加一。</li>
+<li>查看栈顶时读 <code>#items[#count - 1]</code>，数量不变。</li>
+<li>出栈时先确认栈非空，再让数量减一。此时新的 <code>#count</code> 正好指向旧栈顶。</li>
+</ul>
+<h3>2.2 为什么 pop 先减一，再读取，最后删除？</h3>
+<p>以取出 C 为例，最初 <code>#count = 3</code>。</p>
+<table>
+<thead>
+<tr>
+<th>代码</th>
+<th>执行后发生了什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>this.#count--;</code></td>
+<td>数量变为 2，刚好得到 C 的下标</td>
+</tr>
+<tr>
+<td><code>const res = this.#items[this.#count];</code></td>
+<td>把 C 保存下来，稍后返回</td>
+</tr>
+<tr>
+<td><code>delete this.#items[this.#count];</code></td>
+<td>删掉键 2，释放栈对该值的引用</td>
+</tr>
+<tr>
+<td><code>return res;</code></td>
+<td>调用者拿到 C，此时栈顶是下标 1 的 B</td>
+</tr>
+</tbody>
+</table>
+<p>如果先读 <code>#items[3]</code>，会读到尚未写入的位置。如果只减数量，旧属性就会留在对象里。空栈时更要先返回，否则数量会变成 -1。</p>
+<h3>2.3 为什么把 items 和 count 都改成私有字段？</h3>
+<p>如果允许外部直接改 <code>stack.count = 100</code>，栈里明明只有两个元素，下一次 <code>peek()</code> 却会去读下标 99。数组版也有类似问题，外部可以用 <code>stack.items.shift()</code> 直接拿走栈底。</p>
+<p>用 <code>#items</code> 和 <code>#count</code> 后，外部无法直接读写这两个私有字段。即使写入 <code>stack.items = []</code>，也只是给实例添加了一个同名的公开属性。类内部仍在访问 <code>this.#items</code>。</p>
+<p>封装保护的是容器结构。若放进去的是对象，<code>peek()</code> 返回的仍是同一个对象引用，外部可以修改它的内容。</p>
+<h3>2.4 对象版定稿</h3>
+<p>重点看 <code>push</code> 和 <code>pop</code> 更新数量的先后顺序，以及 <code>clear</code> 如何同时重置两个字段。</p>
+<div class="snippet"><div class="flex"><span>JavaScript</span><button type="button" aria-live="polite">复制</button></div><pre><code class="language-js"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Stack</span> {
+  #count = <span class="hljs-number">0</span>;
+  #items = {};
+
+  <span class="hljs-title function_">push</span>(<span class="hljs-params">value</span>) {
+    <span class="hljs-variable language_">this</span>.#items[<span class="hljs-variable language_">this</span>.#count] = value;
+    <span class="hljs-variable language_">this</span>.#count++;
+  }
+
+  <span class="hljs-title function_">pop</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-keyword">if</span> (<span class="hljs-variable language_">this</span>.<span class="hljs-title function_">isEmpty</span>()) {
+      <span class="hljs-keyword">return</span> <span class="hljs-literal">undefined</span>;
+    }
+
+    <span class="hljs-variable language_">this</span>.#count--;
+    <span class="hljs-keyword">const</span> res = <span class="hljs-variable language_">this</span>.#items[<span class="hljs-variable language_">this</span>.#count];
+    <span class="hljs-keyword">delete</span> <span class="hljs-variable language_">this</span>.#items[<span class="hljs-variable language_">this</span>.#count];
+    <span class="hljs-keyword">return</span> res;
+  }
+
+  <span class="hljs-title function_">peek</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-keyword">if</span> (<span class="hljs-variable language_">this</span>.<span class="hljs-title function_">isEmpty</span>()) {
+      <span class="hljs-keyword">return</span> <span class="hljs-literal">undefined</span>;
+    }
+
+    <span class="hljs-keyword">return</span> <span class="hljs-variable language_">this</span>.#items[<span class="hljs-variable language_">this</span>.#count - <span class="hljs-number">1</span>];
+  }
+
+  <span class="hljs-title function_">clear</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-variable language_">this</span>.#count = <span class="hljs-number">0</span>;
+    <span class="hljs-variable language_">this</span>.#items = {};
+  }
+
+  <span class="hljs-title function_">toString</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-keyword">if</span> (<span class="hljs-variable language_">this</span>.<span class="hljs-title function_">isEmpty</span>()) {
+      <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;&quot;</span>;
+    }
+
+    <span class="hljs-keyword">let</span> objString = <span class="hljs-title class_">String</span>(<span class="hljs-variable language_">this</span>.#items[<span class="hljs-number">0</span>]);
+
+    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">1</span>; i &lt; <span class="hljs-variable language_">this</span>.#count; i++) {
+      objString = <span class="hljs-string">`<span class="hljs-subst">${objString}</span>,<span class="hljs-subst">${<span class="hljs-built_in">String</span>(<span class="hljs-variable language_">this</span>.#items[i])}</span>`</span>;
+    }
+
+    <span class="hljs-keyword">return</span> objString;
+  }
+
+  <span class="hljs-title function_">size</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-keyword">return</span> <span class="hljs-variable language_">this</span>.#count;
+  }
+
+  <span class="hljs-title function_">isEmpty</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-keyword">return</span> <span class="hljs-variable language_">this</span>.#count === <span class="hljs-number">0</span>;
+  }
+}
+
+<span class="hljs-keyword">const</span> stack = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Stack</span>();
+<span class="hljs-keyword">const</span> str = <span class="hljs-string">&quot;abcdef&quot;</span>;
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; str.<span class="hljs-property">length</span>; i++) {
+  stack.<span class="hljs-title function_">push</span>(str[i]);
+}
+stack.<span class="hljs-title function_">push</span>(<span class="hljs-literal">null</span>);
+stack.<span class="hljs-title function_">push</span>(<span class="hljs-literal">undefined</span>);
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(stack.<span class="hljs-title function_">toString</span>());
+</code></pre>
+</div></div><!----><!----></section><section><h2 id="part-5516f40528">第二版：数组替我们维护了什么？ <button class="copy-link" aria-label="复制章节链接：第二版：数组替我们维护了什么？" title="复制章节链接"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 .3l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.3l-3 3a5 5 0 0 0 7 7l2-2"></path></svg><span role="status"></span></button></h2><div class="prose"><p>对象版已经能正确工作。换成数组的目的，是看看哪些操作可以直接交给数组完成。把数组末尾当作栈顶，就能逐个替换。</p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>对象版</th>
+<th>数组版</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>入栈</td>
+<td>写入下标，数量加一</td>
+<td><code>this.#items.push(value)</code></td>
+</tr>
+<tr>
+<td>出栈</td>
+<td>判空、减一、取值、删除、返回</td>
+<td><code>return this.#items.pop()</code></td>
+</tr>
+<tr>
+<td>查看栈顶</td>
+<td><code>this.#items[this.#count - 1]</code></td>
+<td><code>this.#items[this.#items.length - 1]</code></td>
+</tr>
+<tr>
+<td>获取数量</td>
+<td><code>this.#count</code></td>
+<td><code>this.#items.length</code></td>
+</tr>
+<tr>
+<td>清空</td>
+<td>重置对象和数量</td>
+<td>换成新数组 <code>[]</code></td>
+</tr>
+</tbody>
+</table>
+<p>为什么数组版的 <code>peek()</code> 没写判空？空数组长度为 0，计算出的下标是 -1。方括号访问 <code>arr[-1]</code> 会查找名为 <code>&quot;-1&quot;</code> 的属性。我们的栈从未设置过这个属性，所以得到 <code>undefined</code>。原生数组的 <code>pop()</code> 在空数组上也会返回 <code>undefined</code>。</p>
+<h3>数组版定稿</h3>
+<p>两份代码都声明了 <code>Stack</code>，请分别运行。</p>
+<div class="snippet"><div class="flex"><span>JavaScript</span><button type="button" aria-live="polite">复制</button></div><pre><code class="language-js"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Stack</span> {
+  #items = [];
+
+  <span class="hljs-title function_">push</span>(<span class="hljs-params">value</span>) {
+    <span class="hljs-variable language_">this</span>.#items.<span class="hljs-title function_">push</span>(value);
+  }
+
+  <span class="hljs-title function_">pop</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-keyword">return</span> <span class="hljs-variable language_">this</span>.#items.<span class="hljs-title function_">pop</span>();
+  }
+
+  <span class="hljs-title function_">peek</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-keyword">return</span> <span class="hljs-variable language_">this</span>.#items[<span class="hljs-variable language_">this</span>.#items.<span class="hljs-property">length</span> - <span class="hljs-number">1</span>];
+  }
+
+  <span class="hljs-title function_">clear</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-variable language_">this</span>.#items = [];
+  }
+
+  <span class="hljs-title function_">toString</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-keyword">let</span> result = <span class="hljs-string">&quot;&quot;</span>;
+
+    <span class="hljs-variable language_">this</span>.#items.<span class="hljs-title function_">forEach</span>(<span class="hljs-function">(<span class="hljs-params">item, index</span>) =&gt;</span> {
+      <span class="hljs-keyword">if</span> (index &gt; <span class="hljs-number">0</span>) {
+        result += <span class="hljs-string">&quot;,&quot;</span>;
+      }
+      result += <span class="hljs-title class_">String</span>(item);
+    });
+
+    <span class="hljs-keyword">return</span> result;
+  }
+
+  <span class="hljs-title function_">size</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-keyword">return</span> <span class="hljs-variable language_">this</span>.#items.<span class="hljs-property">length</span>;
+  }
+
+  <span class="hljs-title function_">isEmpty</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-keyword">return</span> <span class="hljs-variable language_">this</span>.#items.<span class="hljs-property">length</span> === <span class="hljs-number">0</span>;
+  }
+}
+
+<span class="hljs-keyword">const</span> stack = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Stack</span>();
+<span class="hljs-keyword">const</span> str = <span class="hljs-string">&quot;abcdef&quot;</span>;
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; str.<span class="hljs-property">length</span>; i++) {
+  stack.<span class="hljs-title function_">push</span>(str[i]);
+}
+stack.<span class="hljs-title function_">push</span>(<span class="hljs-literal">null</span>);
+stack.<span class="hljs-title function_">push</span>(<span class="hljs-literal">undefined</span>);
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(stack.<span class="hljs-title function_">toString</span>());
+</code></pre>
+</div></div><!----><!----></section><section><h2 id="part-c37beacab7">实际踩过的坑与补充边界 <button class="copy-link" aria-label="复制章节链接：实际踩过的坑与补充边界" title="复制章节链接"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 .3l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.3l-3 3a5 5 0 0 0 7 7l2-2"></path></svg><span role="status"></span></button></h2><div class="prose"><table>
+<thead>
+<tr>
+<th>容易出错的写法</th>
+<th>表现与原因</th>
+<th>修正</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>if (this.isEmpty)</code></td>
+<td>取到函数本身，条件始终为真。入栈后仍打印空串，出栈和查看栈顶都返回 undefined</td>
+<td>调用 <code>this.isEmpty()</code></td>
+</tr>
+<tr>
+<td>对象版 <code>clear</code> 把存储改成 <code>[]</code></td>
+<td>清空前后的容器类型不一致，普通示例不一定暴露问题</td>
+<td>重新赋值 <code>{}</code> 并把数量归零</td>
+</tr>
+<tr>
+<td><code>stack.items.toString()</code></td>
+<td>调用方依赖内部存储，私有化后无法沿用</td>
+<td>对外统一调用 <code>stack.toString()</code></td>
+</tr>
+<tr>
+<td>声明 <code>result</code>，拼接时写成 <code>res</code></td>
+<td>空栈不进循环，看不出错误。只要压入一个值就会抛出 ReferenceError</td>
+<td>累加和返回都用 <code>result</code></td>
+</tr>
+<tr>
+<td>补充自测：用 <code>peek() === undefined</code> 判断空栈</td>
+<td>压入 <code>undefined</code> 后，栈顶的确是 undefined，但栈内还有一项</td>
+<td>用 <code>isEmpty()</code> 或 <code>size()</code> 判断</td>
+</tr>
+</tbody>
+</table>
+</div><!----><!----></section><section><h2 id="part-bdcaaf4cbf">复杂度与选择 <button class="copy-link" aria-label="复制章节链接：复杂度与选择" title="复制章节链接"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 .3l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.3l-3 3a5 5 0 0 0 7 7l2-2"></path></svg><span role="status"></span></button></h2><div class="prose"><p>设栈中有 n 个元素，最终输出长度为 L。以下按常见 JavaScript 引擎的操作成本估算。</p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>数组版</th>
+<th>对象版</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>push</td>
+<td>均摊 O(1)，偶尔需要扩容</td>
+<td>平均 O(1)</td>
+</tr>
+<tr>
+<td>pop、peek</td>
+<td>O(1)</td>
+<td>平均 O(1)</td>
+</tr>
+<tr>
+<td>size、isEmpty</td>
+<td>O(1)</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>clear</td>
+<td>O(1) 更换引用</td>
+<td>O(1) 更换引用和重置计数</td>
+</tr>
+<tr>
+<td>toString</td>
+<td>遍历 n 项</td>
+<td>遍历 n 项</td>
+</tr>
+<tr>
+<td>存储 n 个元素</td>
+<td>O(n)</td>
+<td>O(n)</td>
+</tr>
+</tbody>
+</table>
+<p><code>clear</code> 的估算不含后续垃圾回收。字符串输出占用 O(L) 空间，实际耗时还取决于元素转字符串的成本和引擎对连续拼接的处理。若每轮都完整复制已有字符串，等长短元素的累计复制量可能达到 O(n²)。</p>
+<p>日常刷题用数组末尾做栈顶最直接。对象版适合手推下标、计数和删除逻辑。若要观察栈中元素，可以像这两个版本一样从底向顶遍历，避免破坏原栈。</p>
+</div><!----><!----></section><!--]--><div class="lesson-links"><!----><a href="/jianshanwai/algo/queue/" class="forward"><small>下一篇 ›</small>队列：让任务按顺序出队</a></div><!----><!----><a href="/jianshanwai/algo/">‹ 返回算法</a></article><aside><b>本文目录</b><!--[--><a href="#part-dfbe21ad06" class="here">先用撤销操作理解栈</a><a href="#part-28e3cbf72a" class="">第一版：用对象一步步实现</a><a href="#part-5516f40528" class="">第二版：数组替我们维护了什么？</a><a href="#part-c37beacab7" class="">实际踩过的坑与补充边界</a><a href="#part-bdcaaf4cbf" class="">复杂度与选择</a><!--]--></aside></div></main><footer><div class="wrap">见山外 <a href="/jianshanwai/about/">关于作者 ›</a></div></footer><dialog aria-label="全站搜索"><div class="flex"><input value="" autofocus placeholder="搜索笔记、题号或关键词" aria-label="搜索"><button aria-label="关闭">✕</button></div><div id="hits"><small>推荐阅读</small><!--[--><a href="/jianshanwai/notes/prototype/" class="row"><div><small>JavaScript</small><h3>原型链与 instanceof</h3><p>为什么没有调用构造函数，也能通过 instanceof 判断？</p></div><span>›</span></a><a href="/jianshanwai/notes/scope/" class="row"><div><small>JavaScript</small><h3>声明、作用域与闭包</h3><p>变量沿哪一层作用域查找？对比循环里的共享绑定与逐次绑定。</p></div><span>›</span></a><a aria-current="page" href="/jianshanwai/algo/stack-base/" class="router-link-active router-link-exact-active row"><div><small>数据结构</small><h3>栈：从编辑器撤销到后进先出</h3><p>分别用对象和数组实现栈，比较栈顶、元素个数与清空操作。</p></div><span>›</span></a><a href="/jianshanwai/algo/quick-sort/" class="row"><div><small>排序</small><h3>快速排序</h3><p>从三个数组过渡到原地三路分区，理解等值区间如何缩小递归范围。</p></div><span>›</span></a><a href="/jianshanwai/algo/lc560/" class="row"><div><small>LC 560 · 前缀和</small><h3>和为K的子数组</h3><p>要找和为 k 的连续子数组，就查此前有多少个前缀等于当前前缀减 k。</p></div><span>›</span></a><a href="/jianshanwai/algo/lc64/" class="row"><div><small>LC 64 · 动态规划</small><h3>最小路径和的三种写法</h3><p>只允许向右或向下，如何计算到达右下角的最小路径和？</p></div><span>›</span></a><!--]--><!----></div></dialog><!--]--></div><div id="teleports"></div><script>window.__NUXT__={};window.__NUXT__.config={public:{},app:{baseURL:"/jianshanwai/",buildId:"ad360c89-0101-4fed-abd6-605a775ec7f2",buildAssetsDir:"/_nuxt/",cdnURL:""}}</script><script type="application/json" data-nuxt-data="nuxt-app" data-ssr="true" id="__NUXT_DATA__" data-src="/jianshanwai/algo/stack-base/_payload.json?_b=ad360c89-0101-4fed-abd6-605a775ec7f2">[{"_errors":1,"serverRendered":3,"path":4,"prerenderedAt":5},["ShallowReactive",2],{"article:stack-base":-1},true,"\u002Falgo\u002Fstack-base\u002F",1798643027925]</script></body></html>
