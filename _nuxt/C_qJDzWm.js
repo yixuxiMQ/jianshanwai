@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{E as e,H as t,J as n,N as r,c,it as a,l as o}from"#entry";var s=Object.assign(r({__name:`ArticleRow`,props:{item:{}},setup(r){return(s,i)=>(t(),o(c,{class:`row`,to:r.item.url},{default:n(()=>[e(`div`,null,[e(`small`,null,a(r.item.tag)+a(r.item.category===r.item.tag?``:` · `+r.item.category),1),e(`h3`,null,a(r.item.title),1),e(`p`,null,a(r.item.description),1)]),i[0]||=e(`span`,null,`›`,-1)]),_:1},8,[`to`]))}}),{__name:`ArticleRow`});export{s as t};
