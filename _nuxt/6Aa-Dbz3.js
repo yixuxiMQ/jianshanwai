@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{A as e,B as s,D as a,W as o,w as i}from"#entry";import{n,r,t}from"./DZqls9iT.js";var c={},l={class:`site-layout`},u=r(c,[[`render`,function(r,c){return s(),a(`div`,l,[e(n),i(`main`,null,[o(r.$slots,`default`,{},void 0,!0)]),e(t)])}],[`__scopeId`,`data-v-cc8aeddc`]]);export{u as default};
